@@ -1,0 +1,68 @@
+from enum import Enum
+
+
+class LogLevel(Enum):
+    DEBUG = "DEBUG"
+    INFO = "INFO"
+    WARNING = "WARNING"
+    ERROR = "ERROR"
+    CRITICAL = "CRITICAL"
+
+
+class StatusCode(Enum):
+    # Success Codes
+    SUCCESS_OPERATION = ("SUCCESS_001", LogLevel.INFO)
+    SUCCESS_CREATED = ("SUCCESS_002", LogLevel.INFO)
+    SUCCESS_UPDATED = ("SUCCESS_003", LogLevel.INFO)
+    SUCCESS_DELETED = ("SUCCESS_004", LogLevel.INFO)
+
+    AUTH_INVALID_CREDENTIALS = ("AUTH_001", LogLevel.WARNING)
+    AUTH_ACCOUNT_INACTIVE = ("AUTH_002", LogLevel.WARNING)
+    AUTH_TOKEN_GENERATION_FAILED = ("AUTH_003", LogLevel.ERROR)
+    AUTH_INVALID_EMAIL_FORMAT = ("AUTH_004", LogLevel.WARNING)
+    AUTH_WEAK_PASSWORD = ("AUTH_005", LogLevel.WARNING)
+    AUTH_USER_NOT_FOUND = ("AUTH_006", LogLevel.WARNING)
+    AUTH_LOGIN_FAILED = ("AUTH_007", LogLevel.ERROR)
+
+    # User Management Codes
+    USER_ALREADY_EXISTS = ("USER_001", LogLevel.WARNING)
+    USER_NOT_FOUND = ("USER_002", LogLevel.WARNING)
+    USER_CREATION_FAILED = ("USER_003", LogLevel.ERROR)
+    USER_UPDATE_FAILED = ("USER_004", LogLevel.ERROR)
+    USER_DELETION_FAILED = ("USER_005", LogLevel.ERROR)
+
+    # Database Codes
+    DATABASE_CONNECTION_ERROR = ("DB_001", LogLevel.ERROR)
+    DATABASE_QUERY_ERROR = ("DB_002", LogLevel.ERROR)
+    DATABASE_CONSTRAINT_ERROR = ("DB_003", LogLevel.WARNING)
+
+    TRANSACTION_NOT_FOUND = ("TXN_001", LogLevel.WARNING)
+    TRANSACTION_CREATION_FAILED = ("TXN_002", LogLevel.ERROR)
+    TRANSACTION_UPDATE_FAILED = ("TXN_003", LogLevel.ERROR)
+    TRANSACTION_DELETION_FAILED = ("TXN_004", LogLevel.ERROR)
+
+    # Budget Codes
+    BUDGET_NOT_FOUND = ("BDG_001", LogLevel.WARNING)
+    BUDGET_CREATION_FAILED = ("BDG_002", LogLevel.ERROR)
+    BUDGET_UPDATE_FAILED = ("BDG_003", LogLevel.ERROR)
+    BUDGET_DELETION_FAILED = ("BDG_004", LogLevel.ERROR)
+    BUDGET_DUPLICATE = ("BDG_005", LogLevel.WARNING)
+
+    CATEGORIZATION_FAILED = ("CAT_001", LogLevel.WARNING)
+    CATEGORY_NOT_FOUND = ("CAT_002", LogLevel.WARNING)
+
+    INSIGHTS_GENERATION_FAILED = ("INS_001", LogLevel.ERROR)
+    INSIGHTS_NO_DATA = ("INS_002", LogLevel.WARNING)
+
+    # System Codes
+    INTERNAL_SERVER_ERROR = ("SYS_001", LogLevel.ERROR)
+    VALIDATION_ERROR = ("SYS_002", LogLevel.WARNING)
+    PERMISSION_DENIED = ("SYS_003", LogLevel.WARNING)
+    RATE_LIMIT_EXCEEDED = ("SYS_004", LogLevel.WARNING)
+
+    def __init__(self, code: str, level: LogLevel):
+        self.code = code
+        self.level = level
+
+    def __str__(self) -> str:
+        return self.code
