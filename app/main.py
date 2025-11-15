@@ -1,14 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.config import settings
 from app.api.v1.api import api_router
+from app.core.config import settings
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Finance Tracker API for personal financial management",
-    openapi_url=f"{settings.API_V1_STR}/openapi.json"
+    description="Finance Tracker API for Personal Financial Management",
+    openapi_url=f"{settings.API_V1_STR}/openapi.json",
 )
 
 # CORS middleware
@@ -20,7 +20,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include API router
 app.include_router(api_router, prefix=settings.API_V1_STR)
 
 
