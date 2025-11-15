@@ -51,3 +51,8 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Documentation (keep local only)
+PROPOSAL.md
+DEVELOPMENT_PHASES.md
+DEVELOPMENT_WORKFLOW.md
