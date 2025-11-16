@@ -7,6 +7,16 @@ from sqlalchemy.pool import StaticPool
 from app.core.database import Base, get_db
 from app.main import app
 
+# Import fixtures using pytest_plugins (avoids flake8 star import warnings)
+pytest_plugins = [
+    "tests.fixtures.user_fixtures",
+    "tests.fixtures.transaction_fixtures",
+    "tests.fixtures.budget_fixtures",
+    "tests.fixtures.ml_fixtures",
+    "tests.fixtures.api_fixtures",
+    "tests.fixtures.database_fixtures",
+]
+
 # Test database URL
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
 
