@@ -10,6 +10,9 @@ dev:
 test:
 	pytest
 
+test-clean:
+	pytest --disable-warnings -q --tb=line
+
 test-unit:
 	pytest tests/unit/
 
@@ -44,7 +47,6 @@ clean:
 run:
 	uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
-# ML Commands (Phase 3)
 ml-train:
 	python -m app.ml.training.train_model
 
@@ -54,7 +56,6 @@ ml-test:
 ml-info:
 	python -c "from app.ml.predictor import ml_categorizer; import json; info = ml_categorizer.get_model_info(); print(f'Categories: {len(info.get(\"categories\", []))}') if info['available'] else print('No model available')"
 
-# File Upload Info (Phase 3)
 file-endpoints:
 	@echo "📁 File Upload Endpoints:"
 	@echo "  POST /api/v1/files/upload      - Validate CSV/Excel file"
