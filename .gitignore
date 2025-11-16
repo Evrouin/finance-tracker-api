@@ -200,5 +200,100 @@ alembic/versions/*.py
 # FastAPI specific
 .pytest_cache/
 
+# Machine Learning / AI
+# Large model files (>10MB) - keep small production models
+*.h5
+*.hdf5
+*.pb
+*.onnx
+*.tflite
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Large pickle files (exclude files >1MB, keep small production models)
+*_large.pkl
+*_backup.pkl
+*_experiment*.pkl
+*_temp*.pkl
+
+# Training data and datasets
+/data/
+/datasets/
+/training_data/
+/raw_data/
+*.csv.gz
+*.parquet
+*.feather
+*.arrow
+training_*.csv
+dataset_*.csv
+
+# ML experiment tracking and logs
+/experiments/
+/runs/
+/outputs/
+/checkpoints/
+/wandb/
+/mlruns/
+/tensorboard_logs/
+/tb_logs/
+/logs/ml/
+
+# Model artifacts and caches
+/models/cache/
+/models/temp/
+/models/experiments/
+/models/backup/
+*.joblib.gz
+*.dill
+*.cloudpickle
+
+# Jupyter notebooks with outputs (keep clean notebooks)
+*-checkpoint.ipynb
+*_experiments.ipynb
+*_scratch.ipynb
+
+# ML configuration and hyperparameters (keep production configs)
+/configs/experiments/
+/configs/hyperparams/
+hyperparams_*.json
+experiment_*.yaml
+tuning_*.json
+
+# Feature engineering artifacts
+/features/temp/
+/feature_store/
+*.npy
+*.npz
+features_*.pkl
+
+# Model evaluation and validation outputs
+/evaluation/temp/
+/validation/temp/
+/benchmarks/temp/
+confusion_matrix_*.png
+roc_curve_*.png
+feature_importance_*.png
+model_comparison_*.png
+
+# AutoML and hyperparameter tuning
+/optuna_studies/
+/hyperopt_trials/
+/ray_results/
+/auto_ml_results/
+
+# Distributed training logs
+/distributed_logs/
+/horovod_logs/
+/pytorch_logs/
+
+# Temporary ML files
+ml_temp_*
+model_temp_*
+*.tmp.pkl
+*.backup.json
+
 # Documentation (keep local only)
 /guides
