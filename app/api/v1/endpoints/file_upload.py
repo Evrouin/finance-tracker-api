@@ -50,12 +50,8 @@ async def upload_transactions_file(
                     ),
                 },
                 "column_mapping": transactions_data["column_mapping"],
-                "validation_errors": transactions_data["validation_errors"][
-                    :10
-                ],  # First 10 errors
-                "sample_transactions": transactions_data["transactions"][
-                    :5
-                ],  # First 5 transactions as preview
+                "validation_errors": transactions_data["validation_errors"][:10],
+                "sample_transactions": transactions_data["transactions"][:5],
                 "ready_for_import": True,
             },
         )
