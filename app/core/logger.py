@@ -56,7 +56,7 @@ class FinanceLogger:
             LogLevel.ERROR: logging.ERROR,
             LogLevel.CRITICAL: logging.CRITICAL,
         }
-        return level_mapping.get(status_code.severity, logging.INFO)
+        return level_mapping.get(status_code.level, logging.INFO)
 
     def log(
         self,
