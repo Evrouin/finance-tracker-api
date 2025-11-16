@@ -284,9 +284,11 @@ class ModelManager:
                 "accuracy": v.metrics.get("accuracy", 0),
                 "created_at": v.created_at.isoformat(),
                 "is_active": v.version == self.active_version,
-                "model_size_mb": v.model_path.stat().st_size / (1024 * 1024)
-                if v.model_path.exists()
-                else 0,
+                "model_size_mb": (
+                    v.model_path.stat().st_size / (1024 * 1024)
+                    if v.model_path.exists()
+                    else 0
+                ),
             }
             for v in sorted(
                 self.versions.values(), key=lambda x: x.created_at, reverse=True

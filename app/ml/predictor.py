@@ -183,9 +183,11 @@ class MLCategorizer:
                     "model_path": str(active_model.model_path),
                     "accuracy": active_model.metrics.get("accuracy", 0),
                     "min_confidence": self.min_confidence,
-                    "model_size_mb": round(model_stats.st_size / (1024 * 1024), 2)
-                    if model_stats
-                    else 0,
+                    "model_size_mb": (
+                        round(model_stats.st_size / (1024 * 1024), 2)
+                        if model_stats
+                        else 0
+                    ),
                     "created_at": active_model.created_at.isoformat(),
                     "total_versions": len(versions),
                     "ab_test_active": ab_test is not None,
@@ -203,9 +205,11 @@ class MLCategorizer:
                     "active_version": "fallback",
                     "model_path": str(self.fallback_model_path),
                     "min_confidence": self.min_confidence,
-                    "model_size_mb": round(model_stats.st_size / (1024 * 1024), 2)
-                    if model_stats
-                    else 0,
+                    "model_size_mb": (
+                        round(model_stats.st_size / (1024 * 1024), 2)
+                        if model_stats
+                        else 0
+                    ),
                     "versioning_enabled": False,
                     "fallback_mode": True,
                 }

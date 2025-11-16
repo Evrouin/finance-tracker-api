@@ -72,9 +72,11 @@ class AdvancedReportingService:
                 "budgeted": float(budget.amount),
                 "spent": category_spending,
                 "remaining": float(budget.amount) - category_spending,
-                "percentage_used": (category_spending / float(budget.amount)) * 100
-                if budget.amount > 0
-                else 0,
+                "percentage_used": (
+                    (category_spending / float(budget.amount)) * 100
+                    if budget.amount > 0
+                    else 0
+                ),
             }
 
         return {
@@ -194,9 +196,9 @@ class AdvancedReportingService:
                 "total_budget_period": total_budget,
                 "total_spent": total_spent,
                 "remaining": total_budget - total_spent,
-                "percentage_used": (total_spent / total_budget) * 100
-                if total_budget > 0
-                else 0,
+                "percentage_used": (
+                    (total_spent / total_budget) * 100 if total_budget > 0 else 0
+                ),
                 "average_monthly_spending": total_spent / months,
                 "transaction_count": len(category_transactions),
             }

@@ -114,9 +114,11 @@ async def import_transactions(
                     "total_rows": result["data"]["total_rows"],
                     "validation_errors_count": len(result["data"]["validation_errors"]),
                 },
-                "validation_errors": result["data"]["validation_errors"][:5]
-                if result["data"]["validation_errors"]
-                else [],
+                "validation_errors": (
+                    result["data"]["validation_errors"][:5]
+                    if result["data"]["validation_errors"]
+                    else []
+                ),
                 "import_summary": {
                     "total_processed": len(transactions_data),
                     "successfully_imported": len(saved_transactions),

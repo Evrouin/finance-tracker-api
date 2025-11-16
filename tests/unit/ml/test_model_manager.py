@@ -230,9 +230,11 @@ class TestModelManager:
 
     def test_list_versions(self, model_manager):
         """Test listing model versions."""
-        with patch("joblib.dump"), patch.object(
-            Path, "exists", return_value=True
-        ), patch.object(Path, "stat") as mock_stat:
+        with (
+            patch("joblib.dump"),
+            patch.object(Path, "exists", return_value=True),
+            patch.object(Path, "stat") as mock_stat,
+        ):
             mock_stat.return_value.st_size = 1024 * 1024  # 1MB
 
             model_manager.register_model(
