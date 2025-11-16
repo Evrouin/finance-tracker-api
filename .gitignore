@@ -297,3 +297,5 @@ model_temp_*
 
 # Documentation (keep local only)
 /guides
+/scripts
+/postman
