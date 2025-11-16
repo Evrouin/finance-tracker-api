@@ -1,6 +1,6 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, text
 
 from alembic import context
 from app.core.config import settings
@@ -50,6 +50,10 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
+        # Ensure dev schema exists before running migrations
+        connection.execute(text("CREATE SCHEMA IF NOT EXISTS dev"))
+        connection.commit()
+
         context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():

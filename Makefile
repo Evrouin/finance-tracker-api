@@ -1,4 +1,4 @@
-.PHONY: install dev test test-unit test-integration test-api test-service test-schema lint format clean run ml-train ml-test ml-info file-endpoints
+.PHONY: install dev test test-unit test-integration test-api test-service test-schema lint format clean run ml-train ml-test ml-info file-endpoints docker-build docker-run docker-up docker-down docker-logs docker-shell docker-db
 
 install:
 	pip install -r requirements.txt
@@ -68,8 +68,30 @@ file-endpoints:
 	@echo "Max file size: 5MB"
 	@echo "Max rows: 1000 transactions"
 
+# Docker commands
 docker-build:
 	docker build -t finance-tracker-api .
 
 docker-run:
 	docker run -p 8000:8000 finance-tracker-api
+
+docker-up:
+	docker-compose up -d
+
+docker-down:
+	docker-compose down
+
+docker-logs:
+	docker-compose logs -f api
+
+docker-shell:
+	docker-compose exec api bash
+
+docker-db:
+	docker-compose exec db psql -U postgres -d finance_tracker
+
+docker-init-db:
+	docker-compose exec api python scripts/init_db.py
+
+docker-reset:
+	make docker-down && docker volume rm finance-tracker-api_postgres_data finance-tracker-api_redis_data && make docker-up
