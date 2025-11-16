@@ -50,3 +50,12 @@ class InsightsResponse(BaseModel):
     budget_comparison: List[BudgetComparison]
     top_merchants: List[TopMerchant]
     daily_pattern: List[DailySpending]
+
+
+class DashboardResponse(BaseModel):
+    """Response model for dashboard insights."""
+
+    success: bool
+    message: str
+    data: dict
+    timestamp: str
