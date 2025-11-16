@@ -1,0 +1,165 @@
+{
+  "Uncategorized": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 2.0
+  },
+  "bills": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 23.0
+  },
+  "books": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 18.0
+  },
+  "coffee": {
+    "precision": 0.9850746268656716,
+    "recall": 0.9850746268656716,
+    "f1-score": 0.9850746268656716,
+    "support": 67.0
+  },
+  "dining": {
+    "precision": 1.0,
+    "recall": 0.7368421052631579,
+    "f1-score": 0.8484848484848484,
+    "support": 19.0
+  },
+  "entertainment": {
+    "precision": 0.6666666666666666,
+    "recall": 0.9090909090909091,
+    "f1-score": 0.7692307692307692,
+    "support": 11.0
+  },
+  "fast_food": {
+    "precision": 0.9924242424242424,
+    "recall": 0.9703703703703703,
+    "f1-score": 0.9812734082397003,
+    "support": 135.0
+  },
+  "food": {
+    "precision": 0.25,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.36363636363636365,
+    "support": 6.0
+  },
+  "games": {
+    "precision": 0.9090909090909091,
+    "recall": 0.8333333333333334,
+    "f1-score": 0.8695652173913043,
+    "support": 12.0
+  },
+  "gas": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 74.0
+  },
+  "groceries": {
+    "precision": 0.9512195121951219,
+    "recall": 0.8863636363636364,
+    "f1-score": 0.9176470588235294,
+    "support": 88.0
+  },
+  "healthcare": {
+    "precision": 1.0,
+    "recall": 0.9743589743589743,
+    "f1-score": 0.9870129870129869,
+    "support": 39.0
+  },
+  "home_improvement": {
+    "precision": 0.8571428571428571,
+    "recall": 1.0,
+    "f1-score": 0.923076923076923,
+    "support": 18.0
+  },
+  "income": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 148.0
+  },
+  "movies": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 16.0
+  },
+  "parking": {
+    "precision": 0.95,
+    "recall": 1.0,
+    "f1-score": 0.9743589743589743,
+    "support": 19.0
+  },
+  "personal_care": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 20.0
+  },
+  "professional_services": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 15.0
+  },
+  "public_transit": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 19.0
+  },
+  "rideshare": {
+    "precision": 0.9846153846153847,
+    "recall": 1.0,
+    "f1-score": 0.9922480620155039,
+    "support": 64.0
+  },
+  "shopping": {
+    "precision": 0.7666666666666667,
+    "recall": 0.8363636363636363,
+    "f1-score": 0.8,
+    "support": 55.0
+  },
+  "streaming": {
+    "precision": 0.9411764705882353,
+    "recall": 0.9552238805970149,
+    "f1-score": 0.9481481481481482,
+    "support": 67.0
+  },
+  "subscriptions": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 59.0
+  },
+  "transport": {
+    "precision": 1.0,
+    "recall": 0.7,
+    "f1-score": 0.8235294117647058,
+    "support": 10.0
+  },
+  "utilities": {
+    "precision": 1.0,
+    "recall": 0.9302325581395349,
+    "f1-score": 0.963855421686747,
+    "support": 86.0
+  },
+  "accuracy": 0.9559633027522936,
+  "macro avg": {
+    "precision": 0.9101630934502302,
+    "recall": 0.9153568278965164,
+    "f1-score": 0.9058856888294471,
+    "support": 1090.0
+  },
+  "weighted avg": {
+    "precision": 0.9652719819109196,
+    "recall": 0.9559633027522936,
+    "f1-score": 0.9589014463866345,
+    "support": 1090.0
+  }
+}
